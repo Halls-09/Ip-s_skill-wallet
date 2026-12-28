@@ -1,60 +1,60 @@
 # Ip&s Skill Wallet
 
-ระบบจัดการและรับรองทักษะดิจิทัล (**Digital Skill Badges & Portfolio Platform**) สำหรับนักศึกษาและอาจารย์ผู้ประเมิน ช่วยให้นักศึกษาสามารถส่งหลักฐานเพื่อขอรับ Skill Badge สร้างโปรไฟล์ผลงาน (Skill Hub) และส่งออกเรซูเม่ (Resume Export) ขณะที่อาจารย์สามารถตรวจสอบหลักฐาน ประเมินผลตามเกณฑ์ และติดตามพัฒนาการของนักศึกษาได้ในที่เดียว
+A **Digital Skill Badges & Portfolio Platform** for students and academic verifiers. Students can submit evidence to earn verified skill badges, build their portfolio in Skill Hub, and export resumes, while professors/verifiers can review submissions against criteria, provide feedback, and track student progress.
 
 ---
 
-## สารบัญ
+## Table of Contents
 
-- [ฟีเจอร์หลัก (Features)](#ฟีเจอร์หลัก-features)
-- [เทคโนโลยีที่ใช้ (Tech Stack)](#เทคโนโลยีที่ใช้-tech-stack)
-- [โครงสร้างโปรเจกต์ (Project Structure)](#โครงสร้างโปรเจกต์-project-structure)
-- [สิ่งที่ต้องเตรียมก่อนติดตั้ง (Prerequisites)](#สิ่งที่ต้องเตรียมก่อนติดตั้ง-prerequisites)
-- [การตั้งค่าตัวแปรสภาพแวดล้อม (Environment Variables)](#การตั้งค่าตัวแปรสภาพแวดล้อม-environment-variables)
-- [การติดตั้งและเริ่มต้นใช้งาน (Getting Started)](#การติดตั้งและเริ่มต้นใช้งาน-getting-started)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Prerequisites](#prerequisites)
+- [Environment Variables](#environment-variables)
+- [Getting Started](#getting-started)
 - [API Overview & Documentation](#api-overview--documentation)
-- [การ Deploy (Deployment)](#การ-deploy-deployment)
-- [การแก้ปัญหาเบื้องต้น (Troubleshooting)](#การแก้ปัญหาเบื้องต้น-troubleshooting)
+- [Deployment](#deployment)
+- [Troubleshooting](#troubleshooting)
 
 ---
 
-## ฟีเจอร์หลัก (Features)
+## Features
 
-### สำหรับนักศึกษา (`role: user`)
-- **Authentication & Security:** สมัครสมาชิกและเข้าสู่ระบบผ่าน Google Sign-In (Firebase Auth) หรือ Email/Password พร้อมระบบยืนยันตัวตนด้วย OTP 6 หลักทางอีเมล และระบบรีเซ็ตรหัสผ่าน
-- **Overview Dashboard (`/user/overview`):** แสดงภาพรวมความสำเร็จ, Skill Matrix, และ Feedback ที่ได้รับจากอาจารย์
-- **Badges & Requests (`/user/badges`):** เรียกดู Badge Catalog, ยื่นคำขอรับ Badge พร้อมแนบไฟล์หลักฐาน (อัปโหลดผ่าน Cloudinary), และติดตามสถานะคำขอของตนเอง
-- **Skill Hub (`/user/skill-hub`):** จัดการโปรไฟล์ส่วนตัว, ปักหมุด Badge ที่โดดเด่น (Pinned Badges), เพิ่ม/แก้ไข Featured Projects, และจัดการไทม์ไลน์ประวัติการศึกษา (Education) และประสบการณ์ (Experience)
-- **Resume Export (`/user/ex`):** พรีวิวและส่งออกเรซูเม่จากข้อมูลในระบบเป็นไฟล์ PDF / รูปภาพ
+### Student (`role: user`)
+- **Authentication & Security:** Sign up and sign in with Google (Firebase Auth) or Email/Password with 6-digit email OTP verification, password reset, and JWT/Refresh Token sessions.
+- **Overview Dashboard (`/user/overview`):** View overall achievements, Skill Matrix, and feedback received from verifiers.
+- **Badges & Requests (`/user/badges`):** Browse the badge catalog, submit badge requests with supporting evidence files (uploaded via Cloudinary), and track request statuses.
+- **Skill Hub (`/user/skill-hub`):** Manage personal profile, pin highlighted badges (Pinned Badges), showcase Featured Projects, and maintain Education and Experience timelines.
+- **Resume Export (`/user/ex`):** Preview and export a structured resume from profile data to PDF or image format.
 
-### สำหรับอาจารย์ผู้ประเมิน (`role: verifier`)
-- **Badge Request Verification (`/professor/request`):** ดูรายการคำขอรับ Badge ทั้งหมด ตรวจสอบหลักฐานที่นักศึกษาส่งมา ประเมินตามเกณฑ์ (Criteria) และส่งผลการอนุมัติพร้อม Feedback
-- **Student Directory (`/professor/stu-directory`):** ดูรายชื่อนักศึกษาทั้งหมด พร้อมข้อมูลและสถิติ Badge ของแต่ละคน
+### Professor / Verifier (`role: verifier`)
+- **Badge Request Verification (`/professor/request`):** Review all submitted badge requests, inspect uploaded evidence, evaluate against criteria checklists, and submit approval/rejection with feedback.
+- **Student Directory (`/professor/stu-directory`):** Browse all students along with their profiles and badge statistics.
 
 ---
 
-## เทคโนโลยีที่ใช้ (Tech Stack)
+## Tech Stack
 
-| ส่วนประกอบ | เทคโนโลยี |
+| Layer | Technologies |
 | :--- | :--- |
 | **Frontend** | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Lucide React, Recharts, jsPDF, html2canvas / html-to-image |
 | **Backend** | Bun, ElysiaJS, TypeScript, Swagger (`@elysiajs/swagger`), JWT (`jsonwebtoken`), Nodemailer |
 | **Database & Auth** | Firebase Authentication, Cloud Firestore (`firebase-admin` & `firebase`) |
-| **Media & File Storage** | Cloudinary (เก็บหลักฐาน Badge และรูปภาพ Cover ของ Project) |
+| **Media & File Storage** | Cloudinary (badge evidence files and project cover images) |
 | **Containerization** | Docker (`oven/bun:1`) |
 
 ---
 
-## โครงสร้างโปรเจกต์ (Project Structure)
+## Project Structure
 
 ```text
 Ip-s_skill-wallet/
 ├── backend/                     # ElysiaJS + Bun REST API Server (Port 3001)
 │   ├── src/
 │   │   ├── api/                 # Route definitions (auth, user, badge, badge_request, project, professor, feetback)
-│   │   ├── config/              # Firebase Admin, Firebase Client, Cloudinary config
+│   │   ├── config/              # Firebase Admin, Firebase Client, and Cloudinary configs
 │   │   ├── controllers/         # Business logic controllers
-│   │   ├── middleware/          # Auth & Role-based access control middleware
+│   │   ├── middleware/          # Auth & role-based access control middleware
 │   │   ├── services/            # Email (OTP) service
 │   │   └── index.ts             # Entry point & Swagger setup
 │   ├── Dockerfile               # Docker configuration for backend deployment
@@ -62,41 +62,41 @@ Ip-s_skill-wallet/
 │
 ├── frontend/                    # Next.js Web Application (Port 3000)
 │   ├── app/
-│   │   ├── landing/             # หน้า Landing
-│   │   ├── login/               # หน้าเข้าสู่ระบบ
-│   │   ├── sign-up/             # หน้าสมัครสมาชิก
-│   │   ├── otp/                 # หน้ายืนยัน OTP
-│   │   ├── forgot-password/     # หน้าลืมรหัสผ่าน
-│   │   ├── reset-password/      # หน้าตั้งรหัสผ่านใหม่
-│   │   ├── user/                # พื้นที่สำหรับนักศึกษา (overview, badges, skill-hub, ex)
-│   │   └── professor/           # พื้นที่สำหรับอาจารย์ (request, stu-directory)
-│   ├── config/                  # Firebase client config
+│   │   ├── landing/             # Landing page
+│   │   ├── login/               # Login page
+│   │   ├── sign-up/             # Registration page
+│   │   ├── otp/                 # OTP verification page
+│   │   ├── forgot-password/     # Forgot password page
+│   │   ├── reset-password/      # Reset password page
+│   │   ├── user/                # Student portal (overview, badges, skill-hub, ex)
+│   │   └── professor/           # Verifier portal (request, stu-directory)
+│   ├── config/                  # Firebase client configuration
 │   ├── services/                # API client services
 │   ├── workers/                 # Web Workers (image compression, background upload, PDF)
-│   ├── middleware.ts            # Next.js route protection (แยกสิทธิ์ user / verifier)
+│   ├── middleware.ts            # Next.js route protection (user / verifier roles)
 │   └── package.json
 │
-├── cors.json                    # ตัวอย่างการตั้งค่า CORS สำหรับ Storage
+├── cors.json                    # Example CORS configuration for storage
 └── README.md
 ```
 
 ---
 
-## สิ่งที่ต้องเตรียมก่อนติดตั้ง (Prerequisites)
+## Prerequisites
 
-- **Node.js** `>= 20.x` และ **npm** (สำหรับรัน Frontend)
-- **Bun** `>= 1.x` (สำหรับรัน Backend) — ติดตั้งได้ที่ [bun.sh](https://bun.sh)
-- บัญชีและโปรเจกต์ **Firebase** (เปิดใช้งาน Authentication และ Firestore)
-- บัญชี **Cloudinary** (สำหรับอัปโหลดรูปภาพและไฟล์หลักฐาน)
-- บัญชีอีเมล **SMTP / App Password** (สำหรับส่งรหัส OTP ผ่าน Nodemailer)
+- **Node.js** `>= 20.x` and **npm** (for Frontend)
+- **Bun** `>= 1.x` (for Backend) — install from [bun.sh](https://bun.sh)
+- **Firebase** project with Authentication and Cloud Firestore enabled
+- **Cloudinary** account (for file and image uploads)
+- **SMTP / Email App Password** account (for sending OTP emails via Nodemailer)
 
 ---
 
-## การตั้งค่าตัวแปรสภาพแวดล้อม (Environment Variables)
+## Environment Variables
 
 ### 1. Backend (`backend/.env`)
 
-สร้างไฟล์ `backend/.env` และกำหนดค่าดังนี้:
+Create `backend/.env` with the following variables:
 
 ```env
 # Firebase Admin SDK
@@ -104,7 +104,7 @@ PROJECT_ID=your-firebase-project-id
 FIREBASE_CLIENT_EMAIL=your-service-account-email@your-project.iam.gserviceaccount.com
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
 
-# Firebase Client Config (ถ้าใช้งาน)
+# Firebase Client Config (if used)
 NEXT_PUBLIC_FIREBASE_API_KEY=your-firebase-api-key
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=your-firebase-project-id
@@ -121,17 +121,17 @@ CLOUDINARY_CLOUD_NAME=your-cloud-name
 CLOUDINARY_API_KEY=your-api-key
 CLOUDINARY_API_SECRET=your-api-secret
 
-# Email Service (สำหรับส่ง OTP)
+# Email Service (for OTP delivery)
 EMAIL_USER=your-email@gmail.com
 EMAIL_PASS=your-email-app-password
 ```
 
 ### 2. Frontend (`frontend/.env.local`)
 
-สร้างไฟล์ `frontend/.env.local` และกำหนดค่าดังนี้:
+Create `frontend/.env.local` with the following variables:
 
 ```env
-# API Endpoint (ชี้ไปที่ Backend)
+# Backend API Base URL
 NEXT_PUBLIC_API_BASE=http://localhost:3001/api
 
 # Firebase Client Config
@@ -143,15 +143,15 @@ NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your-messaging-sender-id
 NEXT_PUBLIC_FIREBASE_APP_ID=your-app-id
 ```
 
-> **หมายเหตุ:** ห้าม commit ไฟล์ `.env` หรือ `.env.local` ที่มีข้อมูลความลับขึ้น Git Repository
+> **Note:** Never commit `.env` or `.env.local` files containing real secrets to version control.
 
 ---
 
-## การติดตั้งและเริ่มต้นใช้งาน (Getting Started)
+## Getting Started
 
-โปรเจกต์นี้แยกการทำงานระหว่าง `backend` และ `frontend` ให้เปิด **2 Terminal** เพื่อรันควบคู่กัน
+The repository is split into `backend` and `frontend`. Open **two separate terminals** to run both services concurrently.
 
-### 1. ติดตั้งและรัน Backend (Port `3001`)
+### 1. Install & Run Backend (Port `3001`)
 
 ```bash
 cd backend
@@ -159,11 +159,11 @@ bun install
 bun run dev
 ```
 
-เมื่อรันสำเร็จ:
+Once running:
 - **API Base URL:** `http://localhost:3001/api`
 - **Swagger API Docs:** `http://localhost:3001/swagger`
 
-### 2. ติดตั้งและรัน Frontend (Port `3000`)
+### 2. Install & Run Frontend (Port `3000`)
 
 ```bash
 cd frontend
@@ -171,39 +171,39 @@ npm install
 npm run dev
 ```
 
-เมื่อรันสำเร็จ เปิดเบราว์เซอร์ไปที่ `http://localhost:3000`
+Once running, open `http://localhost:3000` in your browser.
 
-### คำสั่งอื่นๆ ของ Frontend
+### Additional Frontend Scripts
 
 ```bash
-npm run build   # Build สำหรับ Production
-npm run start   # รัน Production server หลัง build
-npm run lint    # ตรวจสอบโค้ดด้วย ESLint
+npm run build   # Build for production
+npm run start   # Start production server
+npm run lint    # Run ESLint
 ```
 
 ---
 
 ## API Overview & Documentation
 
-Backend ให้บริการ REST API ภายใต้ prefix `/api` และมีเอกสาร Swagger แบบ Interactive ที่ `http://localhost:3001/swagger`
+All backend endpoints are served under the `/api` prefix. Interactive API documentation is available at `http://localhost:3001/swagger`.
 
-| กลุ่ม Endpoint | Prefix | รายละเอียด |
+| Group | Prefix | Description |
 | :--- | :--- | :--- |
-| **Auth & OTP** | `/api/auth` | Login (Firebase / Verifier), Register, Refresh Token, ส่ง/ตรวจ OTP, Reset Password, สร้างบัญชีอาจารย์ |
-| **User Profile** | `/api/user` | ดึง/อัปเดตโปรไฟล์, ปักหมุด Badge, CRUD ประวัติการศึกษา (`/education`) และประสบการณ์ (`/experience`) |
-| **Badges** | `/api/badges` | ดึงรายการ Badge Catalog ทั้งหมด และดูรายละเอียดตาม ID |
-| **Badge Requests** | `/api/badge-requests` | อัปโหลดไฟล์หลักฐาน (`/upload`), สร้างคำขอรับ Badge, ดูคำขอของตนเอง (`/my-requests`) |
-| **Projects** | `/api/project` | อัปโหลดภาพหน้าปก (`/upload`) และ CRUD Featured Projects |
-| **Professor** | `/api/professor` | ดึงคำขอรับ Badge ทั้งหมด (`/badge-requests`) และรายชื่อนักศึกษาพร้อมสถิติ (`/students`) *(เฉพาะ `verifier`)* |
-| **Feedback** | `/api/feetback` | บันทึกผลการประเมินและ Feedback สำหรับ Badge Request |
+| **Auth & OTP** | `/api/auth` | Login (Firebase / Verifier), registration, token refresh, OTP send/verify, password reset, verifier account creation |
+| **User Profile** | `/api/user` | Get/update profile, pinned badges, and CRUD for education (`/education`) and experience (`/experience`) |
+| **Badges** | `/api/badges` | List all active badges in the catalog and fetch badge details by ID |
+| **Badge Requests** | `/api/badge-requests` | Upload evidence files (`/upload`), create badge requests, and view own requests (`/my-requests`) |
+| **Projects** | `/api/project` | Upload project cover images (`/upload`) and CRUD for Featured Projects |
+| **Professor** | `/api/professor` | View all badge requests (`/badge-requests`) and student directory with badge stats (`/students`) *(verifier role only)* |
+| **Feedback** | `/api/feetback` | Submit evaluation criteria results and feedback for badge requests |
 
 ---
 
-## การ Deploy (Deployment)
+## Deployment
 
 ### Backend (Docker / Render)
 
-สามารถ build และรัน Backend ด้วย [backend/Dockerfile](backend/Dockerfile):
+Build and run the backend container using [backend/Dockerfile](backend/Dockerfile):
 
 ```bash
 cd backend
@@ -213,19 +213,19 @@ docker run -p 3001:3001 --env-file .env skill-wallet-backend
 
 ### Frontend (Vercel)
 
-1. นำเข้า Repository ไปยัง [Vercel](https://vercel.com)
-2. ตั้งค่า **Root Directory** เป็น `frontend`
-3. เพิ่ม Environment Variables ตามหัวข้อ `frontend/.env.local` โดยเปลี่ยน `NEXT_PUBLIC_API_BASE` เป็น URL ของ Backend Production
+1. Import this repository into [Vercel](https://vercel.com).
+2. Set the **Root Directory** to `frontend`.
+3. Configure the environment variables listed under `frontend/.env.local`, pointing `NEXT_PUBLIC_API_BASE` to your production backend URL.
 
 ---
 
-## การแก้ปัญหาเบื้องต้น (Troubleshooting)
+## Troubleshooting
 
-- **รัน `npm run dev` ที่โฟลเดอร์หลักแล้วขึ้น `Missing script: "dev"`**
-  - โฟลเดอร์หลักไม่มี script สำหรับรันเซิร์ฟเวอร์ ให้ `cd frontend` แล้วรัน `npm run dev` หรือ `cd backend` แล้วรัน `bun run dev`
-- **อัปโหลดไฟล์ไม่ได้ / ขึ้น error จาก Cloudinary**
-  - ตรวจสอบว่าตั้งค่า `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, และ `CLOUDINARY_API_SECRET` ใน `backend/.env` ครบถ้วนแล้ว
-- **ส่ง OTP ทางอีเมลไม่สำเร็จ**
-  - ตรวจสอบ `EMAIL_USER` และ `EMAIL_PASS` ใน `backend/.env` (หากใช้ Gmail ต้องใช้ App Password)
-- **เข้าหน้า `/user/...` หรือ `/professor/...` แล้วถูกเด้งกลับหน้าแรก**
-  - ระบบมี Next.js Middleware (`frontend/middleware.ts`) ตรวจสอบ cookie `token` และ `userRole` (`user` หรือ `verifier`) ให้เข้าสู่ระบบด้วยบัญชีที่ตรงกับบทบาท
+- **`Missing script: "dev"` when running `npm run dev` in the root directory**
+  - The root `package.json` does not define dev scripts. Run `npm run dev` inside `frontend/` and `bun run dev` inside `backend/`.
+- **File upload fails with Cloudinary errors**
+  - Verify that `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` are properly set in `backend/.env`.
+- **OTP emails are not being delivered**
+  - Check `EMAIL_USER` and `EMAIL_PASS` in `backend/.env` (if using Gmail, make sure to use an App Password).
+- **Redirected back to `/` when accessing `/user/...` or `/professor/...`**
+  - `frontend/middleware.ts` enforces role-based access using the `token` and `userRole` (`user` or `verifier`) cookies. Ensure you are signed in with an account matching the route's role.
